@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Artisan Peanut Butter</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header id="navbar" class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/creamy.png" class="logo-img" alt="Logo">
+                <span class="logo-text">PB<span>.</span></span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" style="color: var(--color-primary);">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="why-us.html">Why Us</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="cart-btn" id="cart-toggle">
+                    <i data-lucide="shopping-bag"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobile-toggle">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 30%, rgba(229, 169, 61, 0.15) 0%, #050301 60%); padding-top: 5rem;">
+            <div class="hero-bg">
+                <div class="blob shape-1" style="background: var(--color-primary); filter: blur(150px); opacity: 0.15;"></div>
+                <div class="blob shape-2" style="background: #ffffff; filter: blur(100px); opacity: 0.05;"></div>
+            </div>
+            <div class="container text-center" style="position: relative; z-index: 2; max-width: 900px;">
+                <div class="section-badge" style="margin: 0 auto 2rem; display: inline-block;">THE MASTER ROAST</div>
+                <h1 class="hero-title" style="font-size: clamp(3.5rem, 8vw, 6.5rem); line-height: 0.9; margin-bottom: 2rem; letter-spacing: -2px;">Unapologetically <br><span style="color:var(--color-primary); font-style: italic; opacity: 0.9;">Peanut Butter.</span></h1>
+                <p class="hero-subtitle" style="font-size: 1.25rem; max-width: 600px; margin: 0 auto 3rem; color: var(--color-text-muted);">Crafted from single-origin organic peanuts. Velvet-smooth texture, roasted over an open wood fire for an unforgettable depth of flavor.</p>
+                <div class="hero-cta" style="justify-content: center; gap: 1.5rem;">
+                    <a href="shop.html" class="btn btn-primary pulse-btn" style="padding: 1.2rem 2.5rem; font-size: 1.1rem; border-radius: 50px;">Shop The Collection</a>
+                    <a href="why-us.html" class="btn btn-secondary" style="padding: 1.2rem 2.5rem; font-size: 1.1rem; border-radius: 50px; background: rgba(255,255,255,0.05);">Discover PB.</a>
+                </div>
+            </div>
+            
+            <!-- Hero Floating Image Layout -->
+            <div style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%) translateY(20%); width: 100%; max-width: 800px; z-index: 1; pointer-events: none;">
+                <img src="images/hero.png" style="width: 100%; border-radius: 40px; border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 -20px 80px rgba(0,0,0,0.8); mask-image: linear-gradient(to top, transparent 10%, black 70%); -webkit-mask-image: linear-gradient(to top, transparent 10%, black 70%); opacity: 0.6;" alt="Hero Product Showcase">
+            </div>
+        </section>
+
+        <!-- Brand Benefits Snippet -->
+        <section class="benefits-section" style="padding: 10rem 0 6rem; background: transparent; position: relative; z-index: 3;">
+            <div class="container">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+                    <div class="benefit-card">
+                        <div style="width: 60px; height: 60px; margin-bottom: 2rem; background: linear-gradient(135deg, var(--color-primary), #8c6218); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 10px 20px rgba(229,169,61,0.2);">
+                            <i data-lucide="flame" style="width: 28px; height: 28px;"></i>
+                        </div>
+                        <h3 style="font-size: 1.8rem; margin-bottom: 1rem; font-family: var(--font-heading); font-weight: 300;">Wood-Fired Roast</h3>
+                        <p style="color: var(--color-text-muted); font-size: 1.1rem; line-height: 1.6;">Slow roasted in small batches to bring out the deepest, richest peanut flavor possible, without ever burning the essential oils.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div style="width: 60px; height: 60px; margin-bottom: 2rem; background: linear-gradient(135deg, #333, #111); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: var(--color-primary); box-shadow: 0 10px 20px rgba(0,0,0,0.5);">
+                            <i data-lucide="droplet" style="width: 28px; height: 28px;"></i>
+                        </div>
+                        <h3 style="font-size: 1.8rem; margin-bottom: 1rem; font-family: var(--font-heading); font-weight: 300;">Velvet Texture</h3>
+                        <p style="color: var(--color-text-muted); font-size: 1.1rem; line-height: 1.6;">Double ground through traditional stone mills for a signature melt-in-your-mouth creaminess you simply won't find anywhere else.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div style="width: 60px; height: 60px; margin-bottom: 2rem; background: linear-gradient(135deg, #333, #111); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: var(--color-primary); box-shadow: 0 10px 20px rgba(0,0,0,0.5);">
+                            <i data-lucide="heart" style="width: 28px; height: 28px;"></i>
+                        </div>
+                        <h3 style="font-size: 1.8rem; margin-bottom: 1rem; font-family: var(--font-heading); font-weight: 300;">Pure & Healthy</h3>
+                        <p style="color: var(--color-text-muted); font-size: 1.1rem; line-height: 1.6;">Zero added sugars, no palm oil, and packed with plant-based protein. It's indulgence that actually loves you back.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="featured-section" style="padding: 8rem 0; background: var(--color-bg);">
+            <div class="container">
+                <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; text-align: left;">
+                    <div>
+                        <h4 class="section-badge">BEST SELLERS</h4>
+                        <h2 class="section-title" style="margin-bottom: 0;">Taste The Magic</h2>
+                    </div>
+                    <a href="shop.html" class="btn btn-secondary" style="border-radius: 50px;">View All</a>
+                </div>
+                
+                <div class="products-grid">
+                    <!-- Hardcoded Featured Item 1 -->
+                    <div class="product-card glass-panel" style="border: 1px solid var(--color-primary-glow);">
+                        <div class="product-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1595981267035-7b04d84b4e1e?q=80&w=600&auto=format&fit=crop" alt="Creamy Classic">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Creamy Classic</h3>
+                            <div style="color:var(--color-primary); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 0.5rem; text-transform: uppercase;">500g Glass Jar</div>
+                            <p class="section-desc" style="font-size: 0.9rem; margin-bottom: 1rem;">Silky smooth perfection.</p>
+                            <div class="product-price">₹499.00</div>
+                            <button class="btn btn-primary w-100" onclick="addToCart(1)">Add to Cart</button>
+                        </div>
+                        <div style="position:absolute; top: 1rem; right: 1rem; background: var(--color-primary); color: #000; padding: 0.25rem 0.75rem; border-radius: 50px; font-weight:bold; font-size:0.8rem; z-index:2;">#1 Favorite</div>
+                    </div>
+                    
+                    <!-- Hardcoded Featured Item 2 -->
+                    <div class="product-card glass-panel">
+                        <div class="product-img-wrap">
+                            <img src="https://plus.unsplash.com/premium_photo-1664300900349-af6089ec0a20?q=80&w=600&auto=format&fit=crop" alt="Crunchy Gold">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Crunchy Gold</h3>
+                            <div style="color:var(--color-primary); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 0.5rem; text-transform: uppercase;">500g Glass Jar</div>
+                            <p class="section-desc" style="font-size: 0.9rem; margin-bottom: 1rem;">Packed with roasted bits.</p>
+                            <div class="product-price">₹549.00</div>
+                            <button class="btn btn-primary w-100" onclick="addToCart(2)">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- Hardcoded Featured Item 3 -->
+                    <div class="product-card glass-panel">
+                        <div class="product-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1579549303496-ec6191b297b1?q=80&w=600&auto=format&fit=crop" alt="Dark Choco Infusion">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Dark Choco Infusion</h3>
+                            <div style="color:var(--color-primary); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 0.5rem; text-transform: uppercase;">1kg Family Size</div>
+                            <p class="section-desc" style="font-size: 0.9rem; margin-bottom: 1rem;">Blended with 70% dark cocoa.</p>
+                            <div class="product-price">₹649.00</div>
+                            <button class="btn btn-primary w-100" onclick="addToCart(3)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials-section" style="padding: 6rem 0; background: linear-gradient(135deg, rgba(20,20,20,1), rgba(10,10,10,1));">
+            <div class="container">
+                <h2 class="section-title text-center" style="margin-bottom: 4rem;">What the community says</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem;">
+                    <div class="glass-panel" style="padding: 2.5rem; position: relative;">
+                        <i data-lucide="quote" style="position:absolute; top:1.5rem; right:1.5rem; color:var(--color-primary-glow); width:40px; height:40px;"></i>
+                        <div style="color:var(--color-primary); margin-bottom: 1rem;">
+                            <i data-lucide="star" style="fill:var(--color-primary); width:18px;"></i>
+                            <i data-lucide="star" style="fill:var(--color-primary); width:18px;"></i>
+                            <i data-lucide="star" style="fill:var(--color-primary); width:18px;"></i>
+                            <i data-lucide="star" style="fill:var(--color-primary); width:18px;"></i>
+                            <i data-lucide="star" style="fill:var(--color-primary); width:18px;"></i>
+                        </div>
+                        <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem; color: var(--color-text);">"I've tried almost every artisan peanut butter out there, and Aura's Dark Choco Infusion is on another level. Absolutely heavenly."</p>
+                        <div style="display:flex; align-items:center; gap: 1rem;">
+                            <div style="width:50px; height:50px; background:var(--color-surface); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; color:var(--color-primary);">SJ</div>
+                            <div>
+                                <h4 style="font-family:var(--font-heading); margin-bottom:0.2rem;">Sarah Jenkins</h4>
+                                <span style="color:var(--color-text-muted); font-size:0.85rem;">Verified Buyer</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-panel" style="padding: 2.5rem; position: relative;">
+                        <i data-lucide="quote" style="position:absolute; top:1.5rem; right:1.5rem; color:var(--color-primary-glow); width:40px; height:40px;"></i>
+                        <div style="color:var(--color-primary); margin-bottom: 1rem;">
+                            <i data-lucide="star" style="fill:var(--color-primary); width:18px;"></i>
+                            <i data-lucide="star" style="fill:var(--color-primary); width:18px;"></i>
+                            <i data-lucide="star" style="fill:var(--color-primary); width:18px;"></i>
+                            <i data-lucide="star" style="fill:var(--color-primary); width:18px;"></i>
+                            <i data-lucide="star" style="fill:var(--color-primary); width:18px;"></i>
+                        </div>
+                        <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem; color: var(--color-text);">"The crunch in the Crunchy Gold is just perfect. It's so rich and you can tell it's made from incredibly high-quality peanuts without any junk added."</p>
+                        <div style="display:flex; align-items:center; gap: 1rem;">
+                            <div style="width:50px; height:50px; background:var(--color-surface); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; color:var(--color-primary);">MD</div>
+                            <div>
+                                <h4 style="font-family:var(--font-heading); margin-bottom:0.2rem;">Marcus D.</h4>
+                                <span style="color:var(--color-text-muted); font-size:0.85rem;">Verified Buyer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lifestyle Gallery Section -->
+        <section class="gallery-section" style="padding: 2rem 0 6rem; background: #0A0A0A;">
+            <div class="container text-center">
+                <h4 class="section-badge" style="margin-bottom: 1rem;">#AURALIFE</h4>
+                <h2 class="section-title" style="margin-bottom: 4rem;">Follow The Indulgence</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                    <div style="aspect-ratio: 1/1; overflow: hidden; border-radius: 16px;">
+                        <img src="https://images.unsplash.com/photo-1620986791168-bbed291cf76b?q=80&w=600&auto=format&fit=crop" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'" alt="Eating toast">
+                    </div>
+                    <div style="aspect-ratio: 1/1; overflow: hidden; border-radius: 16px;">
+                        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?q=80&w=600&auto=format&fit=crop" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'" alt="Baking with peanut butter">
+                    </div>
+                    <div style="aspect-ratio: 1/1; overflow: hidden; border-radius: 16px;">
+                        <img src="https://images.unsplash.com/photo-1481391243130-10f7692ed710?q=80&w=600&auto=format&fit=crop" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'" alt="Breakfast bowl">
+                    </div>
+                    <div style="aspect-ratio: 1/1; overflow: hidden; border-radius: 16px;">
+                        <img src="https://images.unsplash.com/photo-1606551121175-6f17e252817d?q=80&w=600&auto=format&fit=crop" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'" alt="Aesthetic setup">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payment Info / Lower Trust CTA -->
+        <section id="payment-info" class="payment-info-section" style="padding: 4rem 0;">
+            <div class="container">
+                <div class="payment-banner glass-panel" style="border-radius: 20px;">
+                    <div class="payment-texts">
+                        <h2>Seamless & Secure Checkouts</h2>
+                        <p>We support all major credit cards, UPI, and digital wallets ensuring your transaction is fast and secure.</p>
+                        <div class="payment-methods">
+                            <i data-lucide="credit-card"></i>
+                            <i data-lucide="smartphone"></i>
+                            <i data-lucide="shield-check"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h2>PB<span>.</span></h2>
+                <p>Premium Artisan Peanut Butter.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="why-us.html">Why Us</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i data-lucide="instagram"></i></a>
+                    <a href="#"><i data-lucide="facebook"></i></a>
+                    <a href="#"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PB Artisan Spreads. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="close-cart"><i data-lucide="x"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items dynamically rendered -->
+            <div class="empty-cart-msg">Your cart is perfectly empty. Let's add some AURA!</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="btn btn-primary pulse-btn w-100" id="checkout-btn">Secure Checkout</button>
+        </div>
+    </div>
+
+    <!-- Payment Modal (Mock Integration) -->
+    <div class="payment-modal-overlay" id="payment-modal">
+        <div class="payment-box glass-panel">
+            <button class="close-modal" id="close-payment"><i data-lucide="x"></i></button>
+            <div class="payment-process text-center">
+                <div class="payment-icon">
+                    <i data-lucide="lock"></i>
+                </div>
+                <h3>Secure Payment Gateway</h3>
+                <p>Total to pay: <strong id="modal-total-price">$0.00</strong></p>
+                
+                <form id="mock-payment-form" class="mock-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Cardholder Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Card Number (Mock)" pattern="\d*" maxlength="16" required>
+                    </div>
+                    <div class="row">
+                        <div class="form-group">
+                            <input type="text" placeholder="MM/YY" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="CVC" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Pay Now</button>
+                </form>
+                
+                <div id="payment-success" class="payment-success hidden">
+                    <div class="success-icon"><i data-lucide="check-circle"></i></div>
+                    <h3>Payment Successful!</h3>
+                    <p>Your order for AURA is being processed.</p>
+                    <button class="btn btn-secondary w-100 mt-4" id="continue-shopping">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Integration Widget -->
+    <a href="https://wa.me/1234567890?text=Hello AURA! I want to know more about your peanut butter." target="_blank" class="whatsapp-widget" aria-label="Chat on WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Shop</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header id="navbar" class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/creamy.png" class="logo-img" alt="Logo">
+                <span class="logo-text">PB<span>.</span></span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="orders.html">My Orders</a>
+                <a href="why-us.html">Why Us</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="cart-btn" id="cart-toggle">
+                    <i data-lucide="shopping-bag"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobile-toggle">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main style="padding-top: 100px; min-height: 80vh;">
+        <!-- Shop / Product Showcase -->
+        <section id="shop" class="shop-section" style="padding: 4rem 0;">
+            <div class="container">
+                <div class="section-header">
+                    <h4 class="section-badge">OUR COLLECTION</h4>
+                    <h2 class="section-title">Choose Your Indulgence</h2>
+                    <p class="section-desc" style="max-width: 600px; margin: 0 auto;">Explore our luxurious line of handcrafted artisan peanut butters. From velvet-smooth classics to daring dark chocolate infused blends.</p>
+                </div>
+                
+                <div class="products-grid" id="products-grid">
+                    <!-- Products dynamically rendered by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h2>PB<span>.</span></h2>
+                <p>Premium Artisan Peanut Butter.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="shop.html">Shop</a>
+            </div>
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i data-lucide="instagram"></i></a>
+                    <a href="#"><i data-lucide="facebook"></i></a>
+                    <a href="#"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PB Artisan Spreads. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="close-cart"><i data-lucide="x"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items dynamically rendered -->
+            <div class="empty-cart-msg">Your cart is perfectly empty. Let's add some AURA!</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="btn btn-primary pulse-btn w-100" id="checkout-btn">Secure Checkout</button>
+        </div>
+    </div>
+
+    <!-- Payment Modal (Mock Integration) -->
+    <div class="payment-modal-overlay" id="payment-modal">
+        <div class="payment-box glass-panel">
+            <button class="close-modal" id="close-payment"><i data-lucide="x"></i></button>
+            <div class="payment-process text-center">
+                <div class="payment-icon">
+                    <i data-lucide="lock"></i>
+                </div>
+                <h3>Secure Payment Gateway</h3>
+                <p>Total to pay: <strong id="modal-total-price">$0.00</strong></p>
+                
+                <form id="mock-payment-form" class="mock-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Cardholder Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Card Number (Mock)" pattern="\d*" maxlength="16" required>
+                    </div>
+                    <div class="row">
+                        <div class="form-group">
+                            <input type="text" placeholder="MM/YY" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="CVC" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Pay Now</button>
+                </form>
+                
+                <div id="payment-success" class="payment-success hidden">
+                    <div class="success-icon"><i data-lucide="check-circle"></i></div>
+                    <h3>Payment Successful!</h3>
+                    <p>Your order for AURA is being processed.</p>
+                    <button class="btn btn-secondary w-100 mt-4" id="continue-shopping">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Integration Widget -->
+    <a href="https://wa.me/1234567890?text=Hello AURA! I want to know more about your peanut butter." target="_blank" class="whatsapp-widget" aria-label="Chat on WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <script src="app.js"></script>
+</body>
+</html>

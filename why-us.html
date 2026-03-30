@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Why Choose Us</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 3rem;
+            background: var(--color-surface);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+        }
+        .comparison-table th, .comparison-table td {
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .comparison-table th {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            background: rgba(10,10,10,0.5);
+            color: var(--color-text-muted);
+        }
+        .comparison-table th.aura-col {
+            color: var(--color-primary);
+            background: rgba(212, 175, 55, 0.1);
+        }
+        .comparison-table td.aura-col {
+            background: rgba(212, 175, 55, 0.05);
+            font-weight: 600;
+        }
+        .comparison-table td.feature-title {
+            text-align: left;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+        .icon-check { color: #4BB543; }
+        .icon-x { color: #FF4D4D; }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header id="navbar" class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/creamy.png" class="logo-img" alt="Logo">
+                <span class="logo-text">PB<span>.</span></span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="why-us.html" style="color: var(--color-primary);">Why Us</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="cart-btn" id="cart-toggle">
+                    <i data-lucide="shopping-bag"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header" style="background: linear-gradient(135deg, rgba(20,20,20,1), #050301); padding: 12rem 0 6rem; position: relative; overflow: hidden;">
+            <div class="blob shape-1" style="background: var(--color-primary); filter: blur(150px); opacity: 0.15; position: absolute; top: -50px; left: -50px; width: 400px; height: 400px;"></div>
+            <div class="container text-center" style="position: relative; z-index: 2;">
+                <div class="section-badge" style="margin-bottom: 2rem;">THE PB. DIFFERENCE</div>
+                <h1 class="page-title" style="font-size: clamp(3rem, 6vw, 5rem); line-height: 1; margin-bottom: 2rem;">Why settle for ordinary?</h1>
+                <p class="page-desc" style="max-width: 600px; margin: 0 auto;">Because you deserve more than just a spread. You deserve an experience crafted with zero compromises on quality, health, and taste.</p>
+            </div>
+        </section>
+
+        <section class="form-section" style="padding: 6rem 0;">
+            <div class="container">
+                <div style="display: flex; flex-direction: column; gap: 4rem;">
+                    
+                    <div class="glass-panel" style="padding: 3rem; display: flex; align-items: center; gap: 3rem;">
+                        <div style="flex: 1;">
+                            <h4 style="color:var(--color-primary); font-family:var(--font-heading); margin-bottom:1rem; letter-spacing: 2px;">01. THE INGREDIENTS</h4>
+                            <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem; line-height: 1.2;">Zero Palm Oil.<br>Zero Bad Stuff.</h2>
+                            <p style="color: var(--color-text-muted); font-size: 1.1rem; line-height: 1.8;">Commercial brands use cheap palm oil to prevent separation and keep costs down, destroying rainforests in the process. We use nothing but pure, natural peanut oil. The difference is a cleaner taste, a healthier heart, and a happier planet.</p>
+                        </div>
+                        <div style="flex: 1; background: url('images/feature1.png') center/cover; height: 350px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);"></div>
+                    </div>
+
+                    <div class="glass-panel" style="padding: 3rem; display: flex; align-items: center; gap: 3rem; flex-direction: row-reverse;">
+                        <div style="flex: 1;">
+                            <h4 style="color:var(--color-primary); font-family:var(--font-heading); margin-bottom:1rem; letter-spacing: 2px;">02. THE SWEETNESS</h4>
+                            <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem; line-height: 1.2;">No added sugars.</h2>
+                            <p style="color: var(--color-text-muted); font-size: 1.1rem; line-height: 1.8;">Most peanut butters are glorified candy spreads. PB. relies on the natural sweetness of our slow-roasted peanuts, with select batches featuring only 100% organic raw honey or dark cocoa. Never refined sugar.</p>
+                        </div>
+                        <div style="flex: 1; background: url('images/feature2.png') center/cover; height: 350px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);"></div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 6rem;">
+                    <h2 class="section-title">Ready for the best?</h2>
+                    <a href="shop.html" class="btn btn-primary pulse-btn" style="padding: 1rem 3rem; border-radius: 50px; margin-top: 2rem;">Shop The Difference <i data-lucide="arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h2>PB<span>.</span></h2>
+                <p>Premium Artisan Peanut Butter.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="why-us.html">Why Us</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PB Artisan Spreads. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Slide-out Cart logic relies on these elements being present globally -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="close-cart"><i data-lucide="x"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <a href="cart.html" class="btn btn-primary w-100" style="margin-bottom:1rem; justify-content:center;">View Cart</a>
+            <a href="checkout.html" class="btn btn-secondary pulse-btn w-100" style="justify-content:center;">Secure Checkout</a>
+        </div>
+    </div>
+
+    <!-- WhatsApp Integration Widget -->
+    <a href="https://wa.me/1234567890?text=Hello AURA! I want to know more about your peanut butter." target="_blank" class="whatsapp-widget" aria-label="Chat on WhatsApp">
+        <i data-lucide="message-circle" style="width:24px;height:24px;"></i>
+    </a>
+
+    <script src="app.js"></script>
+</body>
+</html>

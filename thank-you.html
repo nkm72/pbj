@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Order Confirmed</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .success-hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        .confetti-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--color-primary-glow);
+            color: var(--color-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0); opacity: 0; }
+            60% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .order-id-box {
+            background: var(--color-surface);
+            border: 1px dashed var(--color-primary);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-family: monospace;
+            font-size: 1.5rem;
+            margin: 1.5rem 0;
+            color: var(--color-primary);
+        }
+    </style>
+</head>
+<body>
+    <header id="navbar" class="header scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/creamy.png" class="logo-img" alt="Logo">
+                <span class="logo-text">PB<span>.</span></span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="orders.html">My Orders</a>
+                <a href="why-us.html">Why Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="success-hero">
+            <div class="confetti-icon">
+                <i data-lucide="party-popper" style="width: 50px; height: 50px;"></i>
+            </div>
+            <h1 class="hero-title" style="font-size: 3.5rem;">Thank You!</h1>
+            <h2 style="font-family: 'Outfit'; color: #fff; margin-bottom: 1rem;">Your Order is Confirmed</h2>
+            <p style="color: var(--color-text-muted); max-width: 500px;">We've received your request for artisan peanut butter. Our makers are starting their wood-fire roast just for you.</p>
+            
+            <div class="order-id-box" id="display-order-id">ORD-XXXXXX</div>
+            
+            <p style="color: var(--color-text-muted); margin-bottom: 3rem;">A confirmation email has been sent to your inbox. You can track your shipment status anytime in your dashboard.</p>
+            
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="orders.html" class="btn btn-primary">Track Status</a>
+                <a href="shop.html" class="btn btn-secondary">Continue Shopping</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 PB Artisan Spreads. Order Confirmation Page.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        // Get order ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('id');
+        if (orderId) {
+            document.getElementById('display-order-id').innerText = orderId;
+        }
+    </script>
+</body>
+</html>

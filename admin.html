@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Admin Dashboard</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: #020202; color: #fff; font-family: 'Inter', sans-serif; }
+        .admin-sidebar { position: fixed; left: 0; top: 0; height: 100vh; width: 250px; background: #0A0A0A; border-right: 1px solid var(--color-border); padding: 2rem; display: flex; flex-direction: column; }
+        .admin-sidebar h1 { font-family: 'Outfit'; color: var(--color-primary); margin-bottom: 3rem; }
+        .admin-nav { display: flex; flex-direction: column; gap: 1rem; }
+        .admin-nav a { padding: 1rem; border-radius: 8px; color: var(--color-text-muted); text-decoration: none; display: flex; align-items: center; gap: 1rem; transition: var(--transition); }
+        .admin-nav a.active, .admin-nav a:hover { background: rgba(229, 169, 61, 0.1); color: var(--color-primary); }
+        .admin-content { margin-left: 250px; padding: 3rem; }
+        
+        .stat-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; padding: 1.5rem; flex: 1; }
+        .stat-card h3 { color: var(--color-text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+        .stat-card p { font-size: 2rem; font-family: 'Outfit'; font-weight: 700; color: #fff; }
+        
+        .orders-table { width: 100%; border-collapse: collapse; margin-top: 2rem; background: var(--color-surface); border-radius: 16px; overflow: hidden; border: 1px solid var(--color-border); }
+        .orders-table th, .orders-table td { padding: 1.25rem 1.5rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: middle; }
+        .orders-table th { color: var(--color-primary); font-family: 'Outfit'; font-weight: 600; background: rgba(0,0,0,0.4); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
+        
+        .status-select { background: #000; border: 1px solid var(--color-border); color: #fff; padding: 0.4rem; border-radius: 6px; font-size: 0.85rem; outline: none; }
+        .status-select:focus { border-color: var(--color-primary); }
+        
+        .customer-pill { font-size: 0.8rem; background: rgba(255,255,255,0.05); padding: 0.2rem 0.5rem; border-radius: 4px; color: var(--color-text-muted); display: block; margin-top: 0.2rem; }
+    </style>
+</head>
+<body>
+
+    <aside class="admin-sidebar">
+        <h1>PB<span>.</span> Admin</h1>
+        <nav class="admin-nav">
+            <a href="#" class="active"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+            <a href="index.html" target="_blank"><i data-lucide="store"></i> View Store</a>
+            <a href="#" onclick="clearOrders()"><i data-lucide="trash-2"></i> Reset DB</a>
+        </nav>
+    </aside>
+
+    <main class="admin-content">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+            <div>
+                <h2 style="font-family: 'Outfit'; font-size: 2rem; margin-bottom: 0.5rem;">Order Management</h2>
+                <p style="color: var(--color-text-muted);">Process shipments and edit customer delivery details.</p>
+            </div>
+            <div style="background: rgba(229,169,61,0.1); border: 1px solid var(--color-primary); color: var(--color-primary); padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: 600; display: flex; align-items: center; gap: 0.5rem;">
+                <div style="width: 8px; height: 8px; background: #2ed573; border-radius: 50%; box-shadow: 0 0 10px #2ed573;"></div> SQL Database Live
+            </div>
+        </header>
+
+        <div style="display: flex; gap: 1.5rem; margin-bottom: 3rem;">
+            <div class="stat-card">
+                <h3>Revenue</h3>
+                <p id="total-revenue">₹0.00</p>
+            </div>
+            <div class="stat-card">
+                <h3>Open Shipments</h3>
+                <p id="total-orders">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Global Average</h3>
+                <p id="avg-order">₹0.00</p>
+            </div>
+        </div>
+
+        <table class="orders-table">
+            <thead>
+                <tr>
+                    <th>OrderID & Date</th>
+                    <th>Customer & Address</th>
+                    <th>Payment</th>
+                    <th>Amount</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+            <tbody id="admin-orders-body">
+                <!-- Javascript will inject orders here -->
+            </tbody>
+        </table>
+    </main>
+
+    <script>
+        function renderAdminDashboard() {
+            const orders = JSON.parse(localStorage.getItem('aura_orders')) || [];
+            const tbody = document.getElementById('admin-orders-body');
+            
+            // Stats
+            let revenue = 0;
+            orders.forEach(o => revenue += parseFloat(o.total));
+            document.getElementById('total-revenue').innerText = `₹${revenue.toFixed(2)}`;
+            document.getElementById('total-orders').innerText = orders.length;
+            document.getElementById('avg-order').innerText = orders.length > 0 ? `₹${(revenue/orders.length).toFixed(2)}` : '₹0.00';
+
+            if (orders.length > 0) {
+                tbody.innerHTML = '';
+                orders.forEach((order, index) => {
+                    const payMethod = order.paymentMethod || 'UPI/QR';
+                    const customerName = order.customer || 'Unknown Guest';
+                    const address = order.address || 'Not Provided';
+                    
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>
+                                <strong style="color:var(--color-primary); font-family:monospace; font-size:1.1rem;">${order.id}</strong>
+                                <span style="display:block; font-size:0.8rem; color:var(--color-text-muted);">${order.date}</span>
+                            </td>
+                            <td>
+                                <span style="font-weight:600; color:#fff;">${customerName}</span>
+                                <span class="customer-pill"><i data-lucide="map-pin" style="width:10px;height:10px;display:inline;"></i> ${address}</span>
+                            </td>
+                            <td><span style="font-size:0.85rem; color:var(--color-text-muted);">${payMethod}</span></td>
+                            <td style="font-weight: 700; color: var(--color-primary);">₹${parseFloat(order.total).toFixed(2)}</td>
+                            <td>
+                                <select class="status-select" onchange="updateStatus(${index}, this.value)">
+                                    <option value="processing" ${order.statusCode==='processing'?'selected':''}>Processing</option>
+                                    <option value="dispatched" ${order.statusCode==='dispatched'?'selected':''}>Dispatched</option>
+                                    <option value="shipped" ${order.statusCode==='shipped'?'selected':''}>Out for Delivery</option>
+                                    <option value="delivered" ${order.statusCode==='delivered'?'selected':''}>Delivered</option>
+                                </select>
+                            </td>
+                        </tr>
+                    `;
+                });
+            } else {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--color-text-muted); padding: 3rem;">No orders registered.</td></tr>';
+            }
+            lucide.createIcons();
+        }
+
+        function updateStatus(index, newStatus) {
+            let orders = JSON.parse(localStorage.getItem('aura_orders')) || [];
+            orders[index].statusCode = newStatus;
+            localStorage.setItem('aura_orders', JSON.stringify(orders));
+            // Show toast or minor feedback
+            const select = document.querySelectorAll('.status-select')[index];
+            select.style.borderColor = '#2ed573';
+            setTimeout(() => select.style.borderColor = 'var(--color-border)', 1000);
+        }
+
+        function clearOrders() {
+            if (confirm("Reset Order Database?")) {
+                localStorage.removeItem('aura_orders');
+                renderAdminDashboard();
+            }
+        }
+
+        renderAdminDashboard();
+    </script>
+</body>
+</html>

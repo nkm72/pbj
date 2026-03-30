@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Customer Support</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contact-hero { padding: 10rem 0 4rem; text-align: center; }
+        .support-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 4rem; }
+        .search-box { background: var(--color-surface); border: 1px solid var(--color-border); padding: 2.5rem; border-radius: 24px; text-align: center; }
+        .status-tracker-ui { display: none; margin-top: 2rem; border-top: 1px solid var(--color-border); padding-top: 2rem; animation: slideDown 0.4s ease-out; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <header id="navbar" class="header scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/creamy.png" class="logo-img" alt="Logo">
+                <span class="logo-text">PB<span>.</span></span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="orders.html">My Orders</a>
+                <a href="why-us.html">Why Us</a>
+                <a href="contact.html" style="color:var(--color-primary);">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="cart-btn" id="cart-toggle">
+                    <i data-lucide="shopping-bag"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Drawer (Kept consistent with app.js) -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="close-cart"><i data-lucide="x"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>Total:</span><span id="cart-total-price">₹0.00</span></div>
+            <a href="checkout.html" class="btn btn-primary w-100">Secure Checkout</a>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="contact-hero">
+            <h4 class="section-badge">CUSTOMER CARE</h4>
+            <h1 class="hero-title">How can we help?</h1>
+            <p class="section-desc">Track a shipment, get product advice, or talk to our artisans.</p>
+        </section>
+
+        <section class="support-grid">
+            <div class="search-box glass-panel">
+                <div style="background: var(--color-primary-glow); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: var(--color-primary);">
+                    <i data-lucide="package-search" style="width: 30px; height: 30px;"></i>
+                </div>
+                <h3>Track Order Status</h3>
+                <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: 2rem;">Enter your Order # to see real-time updates.</p>
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="text" id="status-search-id" placeholder="ORD-XXXXXX" style="flex: 1; padding: 1rem; background: rgba(0,0,0,0.5); border: 1px solid var(--color-border); border-radius: 12px; color: #fff; text-align: center; font-family: monospace; letter-spacing: 2px;">
+                    <button onclick="trackStatus()" class="btn btn-primary" style="border-radius:12px; padding: 1rem 1.5rem;"><i data-lucide="arrow-right"></i></button>
+                </div>
+
+                <div id="status-result" class="status-tracker-ui">
+                    <!-- Status Injected Here -->
+                </div>
+            </div>
+
+            <div class="glass-panel" style="padding: 2.5rem;">
+                <h3 style="margin-bottom: 1.5rem;">Direct Contact</h3>
+                <div style="display: flex; flex-direction: column; gap: 2rem;">
+                    <div style="display: flex; gap: 1.5rem; align-items: center;">
+                        <div style="color: var(--color-primary);"><i data-lucide="mail"></i></div>
+                        <div>
+                            <h4 style="font-family: 'Outfit';">Email Support</h4>
+                            <p style="color: var(--color-text-muted);">hello@pb-artisan.com</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 1.5rem; align-items: center;">
+                        <div style="color: var(--color-primary);"><i data-lucide="phone"></i></div>
+                        <div>
+                            <h4 style="font-family: 'Outfit';">Speak with Artisans</h4>
+                            <p style="color: var(--color-text-muted);">+91 9900 123 456</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 1.5rem; align-items: center;">
+                        <div style="color: var(--color-primary);"><i data-lucide="map-pin"></i></div>
+                        <div>
+                            <h4 style="font-family: 'Outfit';">Roastery Address</h4>
+                            <p style="color: var(--color-text-muted);">Craft District, Mumbai, India</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" style="margin-top: 8rem;">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 PB Artisan Spreads Support.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+        function trackStatus() {
+            const idInput = document.getElementById('status-search-id').value.trim().toUpperCase();
+            const resultDiv = document.getElementById('status-result');
+            const orders = JSON.parse(localStorage.getItem('aura_orders')) || [];
+            
+            const foundOrder = orders.find(o => o.id === idInput);
+            
+            resultDiv.style.display = 'block';
+            if (foundOrder) {
+                resultDiv.innerHTML = `
+                    <div style="text-align: left;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <span class="status-badge" style="background: rgba(46, 213, 115, 0.1); color: #2ed573; border: 1px solid #2ed573;">CONFIRMED</span>
+                            <span style="font-size: 0.85rem; color: var(--color-text-muted);">${foundOrder.date}</span>
+                        </div>
+                        <h4 style="color: #fff; margin-bottom: 0.5rem;">Packaging your order...</h4>
+                        <p style="color: var(--color-text-muted); font-size: 0.9rem;">The roasters have confirmed your batch. It will be dispatched within 24 hours.</p>
+                        <div style="height: 4px; background: var(--color-border); border-radius: 2px; margin-top: 1.5rem; overflow: hidden;">
+                            <div style="width: 40%; height: 100%; background: var(--color-primary); box-shadow: 0 0 10px var(--color-primary);"></div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    <p style="color: #FF4D4D; padding: 1rem; background: rgba(255, 77, 77, 0.05); border: 1px solid rgba(255, 77, 77, 0.2); border-radius: 8px;">No order found with code: ${idInput}. Please check your confirmation screen.</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

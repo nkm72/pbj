@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Your Cart</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header id="navbar" class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/creamy.png" class="logo-img" alt="Logo">
+                <span class="logo-text">PB<span>.</span></span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="why-us.html">Why Us</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="cart-btn" id="cart-toggle">
+                    <i data-lucide="shopping-bag"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobile-toggle">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header" style="padding: 10rem 0 2rem;">
+            <div class="container">
+                <h1 class="page-title">Your Cart</h1>
+            </div>
+        </section>
+
+        <!-- Cart Logic Section -->
+        <section>
+            <div class="container cart-page-layout">
+                <div class="cart-table-container">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="page-cart-items">
+                            <!-- Injected by app.js -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="glass-panel order-summary">
+                    <h3 style="margin-bottom: 2rem; font-size:1.5rem">Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <strong id="page-cart-total">₹0.00</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <strong>₹50.00</strong>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <span id="page-summary-total">₹0.00</span>
+                    </div>
+                    <a href="checkout.html" class="btn btn-primary w-100" style="justify-content:center;">Proceed to Checkout</a>
+                    <a href="shop.html" class="btn btn-secondary w-100 mt-4" style="justify-content:center;">Continue Shopping</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h2>PB<span>.</span></h2>
+                <p>Premium Artisan Peanut Butter.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="shop.html">Shop</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i data-lucide="instagram"></i></a>
+                    <a href="#"><i data-lucide="facebook"></i></a>
+                    <a href="#"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PB Artisan Spreads. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Slide-out Cart logic relies on these elements being present globally -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="close-cart"><i data-lucide="x"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-price">₹0.00</span>
+            </div>
+            <a href="cart.html" class="btn btn-primary w-100" style="margin-bottom:1rem; justify-content:center;">View Cart</a>
+            <a href="checkout.html" class="btn btn-secondary pulse-btn w-100" style="justify-content:center;">Secure Checkout</a>
+        </div>
+    </div>
+
+    <!-- WhatsApp Integration Widget -->
+    <a href="https://wa.me/1234567890?text=Hello AURA! I want to know more about your peanut butter." target="_blank" class="whatsapp-widget" aria-label="Chat on WhatsApp">
+        <!-- SVG removed for space in edit block but assumed it exists in others, pasting standard short icon -->
+        <i data-lucide="message-circle" style="width:24px;height:24px;"></i>
+    </a>
+
+    <script src="app.js"></script>
+</body>
+</html>

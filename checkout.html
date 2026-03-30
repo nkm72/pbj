@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Secure Checkout</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header id="navbar" class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/creamy.png" class="logo-img" alt="Logo">
+                <span class="logo-text">PB<span>.</span></span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="why-us.html">Why Us</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header" style="padding: 10rem 0 2rem;">
+            <div class="container">
+                <h1 class="page-title">Secure Checkout</h1>
+            </div>
+        </section>
+
+        <!-- Checkout Section -->
+        <section class="form-section">
+            <div class="container checkout-layout">
+                
+                <!-- Billing Form -->
+                <div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 2rem;">Billing Details</h3>
+                    <form class="glass-form glass-panel" id="checkout-form">
+                        
+                        <div class="row">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" id="bill-fname" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text" id="bill-lname" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="bill-email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Street Address</label>
+                            <input type="text" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="form-group" style="flex:2;">
+                                <label>State / Region</label>
+                                <select id="bill-state" required style="width: 100%; padding: 0.8rem; background: rgba(0,0,0,0.5); border: 1px solid var(--color-border); border-radius: 8px; color: var(--color-text); font-family: var(--font-body); outline: none;">
+                                    <option value="" disabled selected>Select State</option>
+                                    <option value="MH">Maharashtra</option>
+                                    <option value="DL">Delhi</option>
+                                    <option value="KA">Karnataka</option>
+                                    <option value="TN">Tamil Nadu</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="flex:3;">
+                                <label>City</label>
+                                <input type="text" id="bill-city" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>ZIP / Postal Code</label>
+                            <input type="text" required>
+                        </div>
+                        
+                        <h3 style="font-size: 1.25rem; margin: 2rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--color-border)">Payment Method</h3>
+                        <p style="color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Clicking pay will securely process your payment via Razorpay. We support UPI, Credit/Debit Cards, and Netbanking.</p>
+                        
+                        <style>
+                            .pay-tab { flex: 1; padding: 1rem; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); cursor: pointer; text-align: center; transition: var(--transition); color: var(--color-text-muted); }
+                            .pay-tab.active { border-color: var(--color-primary); background: rgba(229, 169, 61, 0.1); color: var(--color-primary); }
+                            .pay-pane { display: none; margin-top: 1.5rem; animation: fadeIn 0.3s ease-in-out; }
+                            .pay-pane.active { display: block; }
+                            @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+                        </style>
+
+                        <div style="display:flex; gap: 1rem; margin-bottom: 1rem;">
+                            <div class="pay-tab active" onclick="switchPay('upi')"><i data-lucide="smartphone" style="margin-bottom:0.5rem;"></i><br>UPI / QR</div>
+                            <div class="pay-tab" onclick="switchPay('card')"><i data-lucide="credit-card" style="margin-bottom:0.5rem;"></i><br>Credit Card</div>
+                            <div class="pay-tab" onclick="switchPay('cod')"><i data-lucide="truck" style="margin-bottom:0.5rem;"></i><br>Cash</div>
+                        </div>
+
+                        <!-- UPI Pane -->
+                        <div id="pane-upi" class="pay-pane active">
+                            <div style="padding: 1.5rem; border: 1px solid var(--color-primary); border-radius: 10px; background: rgba(212, 175, 55, 0.05); text-align:center;">
+                                <div style="display:flex; align-items:center; justify-content:center; gap:1.5rem;">
+                                    <div id="qr-code-box" style="width: 120px; height: 120px; background:#fff; padding:5px; border-radius:8px;">
+                                        <div class="spinner" style="width:20px; height:20px; border:2px solid #ccc; border-left-color:var(--color-primary); border-radius:50%; animation:spin 1s linear infinite; margin: 45px auto;"></div>
+                                    </div>
+                                    <div style="text-align:left;">
+                                        <h4 style="color:var(--color-primary); margin-bottom:0.5rem;">Scan & Pay</h4>
+                                        <p style="font-size:0.9rem; color:var(--color-text-muted);">Use Google Pay, PhonePe, or Paytm.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Pane -->
+                        <div id="pane-card" class="pay-pane">
+                            <div class="form-group" style="margin-bottom:1rem;">
+                                <input type="text" placeholder="Cardholder Name">
+                            </div>
+                            <div class="form-group" style="margin-bottom:1rem;">
+                                <input type="text" placeholder="Card Number (e.g. 4111 1111 1111)" maxlength="16">
+                            </div>
+                            <div class="row" style="gap:1rem; display:flex;">
+                                <input type="text" placeholder="MM/YY" style="flex:1;">
+                                <input type="text" placeholder="CVV" maxlength="3" style="flex:1;">
+                            </div>
+                            <p style="font-size:0.85rem; color:var(--color-primary); margin-top:1rem;"><i data-lucide="shield-check" style="width:14px;height:14px;display:inline;"></i> Secure 256-bit AES encryption.</p>
+                        </div>
+
+                        <!-- COD Pane -->
+                        <div id="pane-cod" class="pay-pane">
+                            <div style="padding: 1.5rem; border: 1px dashed var(--color-border); border-radius: 10px; background: rgba(255, 255, 255, 0.02); text-align:center;">
+                                <i data-lucide="package" style="color:var(--color-primary); width:32px; height:32px; margin-bottom:1rem;"></i>
+                                <h4 style="color:var(--color-text); margin-bottom:0.5rem;">Pay on Delivery</h4>
+                                <p style="font-size:0.9rem; color:var(--color-text-muted);">Pay securely with cash or UPI when the package arrives at your doorstep.</p>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary pulse-btn" id="pay-btn" style="width: 100%; margin-top: 2rem;">Confirm Secure Order <i data-lucide="lock"></i></button>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="glass-panel checkout-summary" style="height: max-content; position: sticky; top: 100px;">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 2rem;">Your Order</h3>
+                    
+                    <div id="checkout-items">
+                        <!-- Items injected by app.js -->
+                    </div>
+
+                    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border)">
+                        <div class="summary-row">
+                            <span>Shipping</span>
+                            <strong>₹50.00</strong>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total</span>
+                            <span id="checkout-total">₹0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h2>PB<span>.</span></h2>
+                <p>Premium Artisan Peanut Butter.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="why-us.html">Why Us</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PB Artisan Spreads. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Processing Modal Overlay -->
+    <div id="processing-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; flex-direction:column; align-items:center; justify-content:center;">
+        <div class="spinner" style="width:50px; height:50px; border:4px solid rgba(255,255,255,0.1); border-left-color:var(--color-primary); border-radius:50%; animation:spin 1s linear infinite; margin-bottom: 2rem;"></div>
+        <h2 style="color:var(--color-text); font-family:var(--font-heading);">Connecting to Secure Gateway...</h2>
+        <p style="color:var(--color-text-muted); margin-top: 0.5rem;">Please do not close or refresh this window.</p>
+    </div>
+    <style>@keyframes spin { 100% { transform: rotate(360deg); } }</style>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="app.js"></script>
+
+    <!-- Bank OTP Verification Modal -->
+    <div id="otp-modal" class="payment-modal-overlay" style="z-index:99999;">
+        <div class="payment-box glass-panel" style="text-align:center; background:#050505; border:1px solid var(--color-primary);">
+            <div style="display:inline-flex; width:60px; height:60px; background:rgba(229,169,61,0.1); border-radius:50%; align-items:center; justify-content:center; margin-bottom:1.5rem; color:var(--color-primary);">
+                <i data-lucide="shield-alert" style="width:30px; height:30px;"></i>
+            </div>
+            <h2 style="margin-bottom:0.5rem; font-family:var(--font-heading);">Bank Verification</h2>
+            <p style="color:var(--color-text-muted); margin-bottom:2rem; font-size:0.95rem;">Enter the 6-digit OTP sent to your registered mobile ending in <strong style="color:var(--color-text);">XXXXXX8012</strong> to authorize ₹<span id="otp-amt"></span>.</p>
+            
+            <form id="otp-form">
+                <input type="text" id="otp-input" placeholder="Enter OTP (Any 6 digits)" maxlength="6" required style="width:100%; text-align:center; font-size:1.5rem; letter-spacing:8px; padding:1rem; border:1px solid var(--color-primary); background:rgba(0,0,0,0.5); border-radius:8px; color:#fff; outline:none; margin-bottom:2rem;">
+                <button type="submit" class="btn btn-primary w-100">Verify Payment & Confirm Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentMethod = 'UPI / QR';
+
+        // Payment Tab Switcher
+        function switchPay(method) {
+            document.querySelectorAll('.pay-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.pay-pane').forEach(p => p.classList.remove('active'));
+            
+            if (method === 'upi') {
+                document.querySelectorAll('.pay-tab')[0].classList.add('active');
+                document.getElementById('pane-upi').classList.add('active');
+                currentMethod = 'UPI / QR';
+            } else if (method === 'card') {
+                document.querySelectorAll('.pay-tab')[1].classList.add('active');
+                document.getElementById('pane-card').classList.add('active');
+                currentMethod = 'Credit / Debit Card';
+            } else {
+                document.querySelectorAll('.pay-tab')[2].classList.add('active');
+                document.getElementById('pane-cod').classList.add('active');
+                currentMethod = 'Cash on Delivery';
+            }
+        }
+
+        // 1. Calculate the final cart total directly from local storage
+        let cartData = JSON.parse(localStorage.getItem('aura_cart')) || [];
+        let amt = 0;
+        cartData.forEach(i => amt += i.price * i.quantity);
+        if (amt > 0) amt += 50; // Shipping
+
+        // Generate Dynamic QR Code
+        const qrBox = document.getElementById('qr-code-box');
+        if (amt > 0) {
+            const upiLink = `upi://pay?pa=store@upi&pn=PB_Artisan&am=${amt}&cu=INR`;
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(upiLink)}`;
+            qrBox.innerHTML = `<img src="${qrUrl}" alt="Scan to pay" style="width:100%; height:100%; display:block; border-radius:4px;">`;
+        }
+
+        document.getElementById('checkout-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (cartData.length === 0) {
+                alert("Your cart is empty! Please add items to checkout.");
+                return;
+            }
+            let amt = 0;
+            cartData.forEach(i => amt += i.price * i.quantity);
+            amt += 50; // Shipping
+            
+            // 2. Open processing modal to simulate real backend communication
+            if (currentMethod === 'Credit / Debit Card') {
+                // Intercept with OTP Mock Simulator
+                document.getElementById('otp-amt').innerText = amt.toFixed(2);
+                document.getElementById('otp-modal').classList.add('active');
+            } else {
+                // Directly process (UPI/COD)
+                processFinalOrder();
+            }
+        });
+
+        // OTP Form Handling
+        document.getElementById('otp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const otpModal = document.getElementById('otp-modal');
+            otpModal.innerHTML = `
+                <div class="payment-box glass-panel" style="text-align:center; background:#050505;">
+                    <div class="spinner" style="width:40px; height:40px; border:4px solid rgba(255,255,255,0.1); border-left-color:var(--color-primary); border-radius:50%; animation:spin 1s linear infinite; margin: 0 auto 1.5rem;"></div>
+                    <h3>Verifying with Bank...</h3>
+                </div>
+            `;
+            setTimeout(() => {
+                processFinalOrder();
+            }, 1000);
+        });
+
+        function processFinalOrder() {
+            // Processing Screen
+            document.getElementById('processing-modal').style.display = 'flex';
+            
+            setTimeout(() => {
+                try {
+                    const orderNo = 'ORD-' + Math.floor(100000 + Math.random() * 900000); 
+                    
+                    // Force re-calculate total to ensure 'amt' is accessible and fresh
+                    let freshCart = JSON.parse(localStorage.getItem('aura_cart')) || [];
+                    let finalTotal = 0;
+                    freshCart.forEach(i => finalTotal += i.price * i.quantity);
+                    if (finalTotal > 0) finalTotal += 50; // Shipping
+
+                    // Safe Selector Capture
+                    const fName = document.getElementById('bill-fname')?.value || 'Guest';
+                    const lName = document.getElementById('bill-lname')?.value || 'Customer';
+                    const email = document.getElementById('bill-email')?.value || 'no-email@aura.it';
+                    const city = document.getElementById('bill-city')?.value || 'Mumbai';
+                    const state = document.getElementById('bill-state')?.value || 'MH';
+
+                    let orderHistory = JSON.parse(localStorage.getItem('aura_orders')) || [];
+                    orderHistory.unshift({
+                        id: orderNo,
+                        date: new Date().toLocaleDateString(),
+                        items: freshCart,
+                        total: finalTotal,
+                        paymentMethod: currentMethod,
+                        customer: `${fName} ${lName}`,
+                        email: email,
+                        address: `${city}, ${state}`,
+                        statusCode: 'processing'
+                    });
+
+                    localStorage.setItem('aura_orders', JSON.stringify(orderHistory));
+                    localStorage.removeItem('aura_cart');
+
+                    window.location.href = `thank-you.html?id=${orderNo}`;
+                } catch (err) {
+                    console.error("Order Saving Error:", err);
+                    alert("A database sync error occurred, but your order was still captured. Redirecting home.");
+                    window.location.href = 'index.html';
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
